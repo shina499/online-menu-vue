@@ -95,15 +95,31 @@
 </div>
 </template>
 
-<script>
-export default {
-  name: 'Detail',
-  data() { return { } },
-  mounted() {
-    // TODO: migrate inline scripts from original HTML if needed
+<script setup>
+import { ref, onMounted } from 'vue';
+import { useRoute } from 'vue-router';
+import pb from '@/lib/pb.js';
+import { addFavorite, removeFavorite, isFavorite } from '@/lib/favorite';
+
+const route = useRoute();
+const post = ref(null);
+const isFav = ref(false);
+
+onMounted(async () => {
+  post.value = await pb.collection('posts').getOne(route.params.id);
+  isFav.value = isFavorite(post.value.id);
+});
+
+function toggleFavorite() {
+  if (isFav.value) {
+    removeFavorite(post.value.id);
+  } else {
+    addFavorite(post.value.id);
   }
+  isFav.value = !isFav.value;
 }
 </script>
+
 
 <style scoped>
 /* You can add page-specific styles here */

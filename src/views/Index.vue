@@ -125,12 +125,26 @@
 </div>
 </template>
 
-<script>
-export default {
-  name: 'Index',
-  data() { return { } },
-  mounted() {
-    // TODO: migrate inline scripts from original HTML if needed
+<script setup>
+import { ref, onMounted } from 'vue';
+import pb from '@/lib/pb.js';
+import { addFavorite, removeFavorite, isFavorite } from '@/lib/favorite';
+
+const categories = ref([]);
+const posts = ref([]);
+
+onMounted(async () => {
+  categories.value = await pb.collection('categories').getFullList();
+  posts.value = await pb.collection('posts').getFullList({
+    expand: 'category',
+  });
+});
+
+function toggleFavorite(id) {
+  if (isFavorite(id)) {
+    removeFavorite(id);
+  } else {
+    addFavorite(id);
   }
 }
 </script>

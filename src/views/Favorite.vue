@@ -83,6 +83,23 @@ export default {
     },
   },
 };
+import { ref, onMounted } from 'vue';
+import pb from '@/lib/pb.js';
+import { getFavorites, removeFavorite } from '@/lib/favorite';
+
+const favorites = ref([]);
+
+onMounted(async () => {
+  const ids = getFavorites();
+  favorites.value = await Promise.all(
+    ids.map(id => pb.collection('posts').getOne(id))
+  );
+});
+
+function removeFromFavorite(id) {
+  removeFavorite(id);
+  favorites.value = favorites.value.filter(p => p.id !== id);
+}
 </script>
 
 <style scoped>
