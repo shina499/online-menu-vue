@@ -1,0 +1,95 @@
+ccategory-url: http://127.0.0.1:8090/api/collections/categories/records?page=1&perPage=500&skipTotal=1
+
+response:
+{
+  "items": [
+    {
+      "collectionId": "pbc_3292755704",
+      "collectionName": "categories",
+      "created": "2025-08-16 15:13:22.783Z",
+      "id": "cywz7i44u5anjbd",
+      "name": "breakfast",
+      "updated": "2025-08-16 15:13:22.783Z"
+    },
+    {
+      "collectionId": "pbc_3292755704",
+      "collectionName": "categories",
+      "created": "2025-08-16 15:13:39.979Z",
+      "id": "y1dr9mej6tioz4p",
+      "name": "coffee",
+      "updated": "2025-08-16 15:13:39.979Z"
+    },
+    {
+      "collectionId": "pbc_3292755704",
+      "collectionName": "categories",
+      "created": "2025-08-16 15:13:57.132Z",
+      "id": "f547pqzo3sanohp",
+      "name": "ice cream",
+      "updated": "2025-08-16 15:13:57.132Z"
+    }
+  ],
+  "page": 1,
+  "perPage": 500,
+  "totalItems": -1,
+  "totalPages": -1
+}
+
+
+post-url: http://127.0.0.1:8090/api/collections/posts/records?page=1&perPage=500&skipTotal=1
+
+{
+  "items": [
+    {
+      "category_id": "f547pqzo3sanohp",
+      "collectionId": "pbc_1125843985",
+      "collectionName": "posts",
+      "created": "2025-08-16 15:14:22.628Z",
+      "descripton": "بستنی وانیلی با طعم بهشتی",
+      "id": "k6q2c226m7osmik",
+      "image": "",
+      "price": 150000,
+      "title": "بستنی وانیلی",
+      "updated": "2025-08-17 13:46:06.317Z"
+    },
+    {
+      "category_id": "y1dr9mej6tioz4p",
+      "collectionId": "pbc_1125843985",
+      "collectionName": "posts",
+      "created": "2025-08-17 13:47:00.799Z",
+      "descripton": "برای کسانی که میخواهند خاص باشند",
+      "id": "lt9vm4fcn2edjj0",
+      "image": "",
+      "price": 50000,
+      "title": "کاپوچینو",
+      "updated": "2025-08-17 13:48:04.205Z"
+    },
+    {
+      "category_id": "cywz7i44u5anjbd",
+      "collectionId": "pbc_1125843985",
+      "collectionName": "posts",
+      "created": "2025-08-17 13:51:58.934Z",
+      "descripton": "بهترین چیزی که میتوان پیدا کرد",
+      "id": "3u2su0w85vwawqx",
+      "image": "",
+      "price": 250000,
+      "title": "صبحانه انگلیسی",
+      "updated": "2025-08-17 13:51:58.934Z"
+    },
+    {
+      "category_id": "y1dr9mej6tioz4p",
+      "collectionId": "pbc_1125843985",
+      "collectionName": "posts",
+      "created": "2025-08-17 14:09:00.186Z",
+      "descripton": "بهترین قهوه از مزارع  قهوه",
+      "id": "454hec2xx7g3q1h",
+      "image": "img_20220419_214848_184_12ryke6asd.jpg",
+      "price": 60000,
+      "title": "قهوه",
+      "updated": "2025-08-18 05:19:50.480Z"
+    }
+  ],
+  "page": 1,
+  "perPage": 500,
+  "totalItems": -1,
+  "totalPages": -1
+}

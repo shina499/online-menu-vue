@@ -5,7 +5,11 @@ import Favorite from '../views/Favorite.vue';
 
 const routes = [
   { path: '/', component: Index },
-  { path: '/detail', component: Detail },
+  { 
+    path: '/detail/:id',       // مسیر داینامیک با پارامتر id
+    component: Detail,
+    props: true                // id به عنوان prop به Detail فرستاده می‌شود
+  },
   { path: '/favorite', component: Favorite },
 ];
 
