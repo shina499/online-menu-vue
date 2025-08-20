@@ -16,7 +16,7 @@
       </div>
 
       <!-- Favorites List -->
-      <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-14">
         <div
           v-for="item in favorites"
           :key="item.id"
@@ -28,11 +28,14 @@
           >
             <i class="fas fa-times-circle text-xl"></i>
           </button>
+          
+          <!-- تصویر محصول -->
           <img
-            :src="item.image"
-            alt="Coffee"
-            class="w-full h-40 object-cover"
+            :src="item.image ? pb.files.getUrl(item, item.image) : 'https://via.placeholder.com/400x300?text=بدون+عکس'"
+            :alt="item.title"
+            class="w-full h-64 md:h-80 object-cover rounded-t-2xl"
           />
+          
           <div class="p-4">
             <div class="flex justify-between items-start mb-2 dark:text-white">
               <h3 class="font-bold text-lg">{{ item.title }}</h3>
@@ -41,12 +44,6 @@
             <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">
               {{ item.description }}
             </p>
-            <button
-              class="coffee-brown text-white w-full py-2 rounded-lg flex items-center justify-center gap-2"
-            >
-              <i class="fas fa-plus"></i>
-              <span>افزودن به سبد</span>
-            </button>
           </div>
         </div>
       </div>
@@ -60,6 +57,8 @@ import pb from "../lib/pb";
 import { getFavorites, removeFavorite } from "../lib/favorite";
 
 const favorites = ref([]);
+
+
 
 onMounted(async () => {
   const ids = getFavorites();

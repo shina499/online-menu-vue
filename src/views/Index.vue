@@ -19,7 +19,7 @@
 
         <!-- Categories -->
         <section class="mb-10">
-            <div class="flex space-x-4 space-x-reverse overflow-x-auto pb-2 scrollbar-hide">
+            <div class="flex space-x-4  overflow-x-auto pb-2 scrollbar-hide">
                 <button
                   v-for="cat in categories"
                   :key="cat.id"
@@ -53,10 +53,12 @@
                             <p class="text-gray-500 dark:text-gray-300 text-sm mb-2">{{ post.descripton }}</p>
                             <div class="flex justify-between items-center mt-2">
                                 <span class="text-[#b87751] font-bold">{{ post.price }} تومان</span>
-                                <button @click.prevent="toggleFavorite(post.id)"
-                                  class="add-btn w-8 h-8 rounded-full bg-[#b87751] flex items-center justify-center text-white transition-all duration-200">
-                                    <i :class="['fas', isFavorite(post.id) ? 'fa-heart' : 'fa-plus']"></i>
-                                </button>
+                                <button 
+  @click.prevent="toggleFavorite(post.id)"
+  class="add-btn w-8 h-8 rounded-full bg-[#b87751] flex items-center justify-center text-white transition-all duration-200"
+>
+  <i :class="['fas', isFavorite(post.id) ? 'fa-heart' : 'fa-plus']"></i>
+</button>
                             </div>
                         </div>
                     </div>
@@ -108,34 +110,44 @@
 </div>
 </template>
 
+
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import pb from '../lib/pb.js'
-import { addFavorite, removeFavorite, isFavorite } from '../lib/favorite'
+import { addFavorite, removeFavorite, isFavorite as isFavStored, getFavorites } from '../lib/favorite'
 
 const categories = ref([])
 const posts = ref([])
+const favorites = ref(getFavorites())
 const selectedCategory = ref(null)
 const searchQuery = ref('')
 
 onMounted(async () => {
-  categories.value = await pb.collection('categories').getFullList()
-  posts.value = await pb.collection('posts').getFullList()
+  categories.value = await pb.collection('categories').getFullList({ sort: 'name' })
+  posts.value = await pb.collection('posts').getFullList({ expand: 'category', sort: '-created' })
 })
 
 const filteredPosts = computed(() => {
+  const term = (searchQuery.value || '').trim().toLowerCase()
   return posts.value.filter(p => {
-    const matchCategory = !selectedCategory.value || p.category_id === selectedCategory.value
-    const matchSearch = !searchQuery.value || p.title.includes(searchQuery.value) || p.descripton.includes(searchQuery.value)
-    return matchCategory && matchSearch
+    const okCat = !selectedCategory.value || p.category_id === selectedCategory.value
+    const hay = `${p.title || ''} ${(p.descripton || p.description || '')}`.toLowerCase()
+    return okCat && (!term || hay.includes(term))
   })
 })
 
+// wrapper تا نام isFavorite در template همون بماند و تکراری هم نشود
+function isFavorite(id) {
+  return isFavStored(id)
+}
+
 function toggleFavorite(id) {
-  if (isFavorite(id)) {
+  if (isFavStored(id)) {
     removeFavorite(id)
+    favorites.value = favorites.value.filter(x => x !== id)
   } else {
     addFavorite(id)
+    favorites.value = [...new Set([...favorites.value, id])]
   }
 }
 </script>
